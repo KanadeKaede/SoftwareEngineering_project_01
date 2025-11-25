@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>User Portal — Certificates, Clearances & Complaints</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body{background:#f4f6f9;padding:30px}
+    .section{display:none}
+    .active-section{display:block}
+    .card-option{cursor:pointer;transition:transform .2s}
+    .card-option:hover{transform:scale(1.05)}
+    .form-section{background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,0.1)}
+    .table-section{margin-top:25px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2 class="text-center mb-4">User Dashboard</h2>
+    <!-- Dashboard Cards -->
+    <div id="dashboard" class="row g-4 justify-content-center">
+      <div class="col-md-3">
+        <div class="card card-option text-center p-4" onclick="openSection('certificates')">
+          <h4>Certificates</h4>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card card-option text-center p-4" onclick="openSection('clearances')">
+          <h4>Clearances</h4>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card card-option text-center p-4" onclick="openSection('complaints')">
+          <h4>Complaints</h4>
+        </div>
+      </div>
+    </div>
+
+    <!-- Certificates Section -->
+    <div id="certificates" class="section">
+      <button class="btn btn-secondary mb-3" onclick="goBack()">← Back</button>
+      <h3>Certificates</h3>
+      <div class="form-section">
+        <form id="certForm">
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-control" id="certName" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Address</label>
+              <input type="text" class="form-control" id="certAddress" required>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label class="form-label">Purpose</label>
+              <input type="text" class="form-control" id="certPurpose" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Date Issued</label>
+              <input type="date" class="form-control" id="certDate" required>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Status</label>
+            <select class="form-select" id="certStatus">
+              <option>Pending</option>
+              <option>In Progress</option>
+              <option>Completed</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+      </div>
+      <div class="table-section">
+        <h5>Recent Certificates</h5>
+        <table class="table table-bordered" id="certTable">
+          <thead><tr><th>Name</th><th>Address</th><th>Purpose</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Clearances Section -->
+    <div id="clearances" class="section">
+      <button class="btn btn-secondary mb-3" onclick="goBack()">← Back</button>
+      <h3>Clearances</h3>
+      <div class="form-section">
+        <form id="clearForm">
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-control" id="clearName" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Clearance Type</label>
+              <input type="text" class="form-control" id="clearType" required>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label class="form-label">Date Requested</label>
+              <input type="date" class="form-control" id="clearRequested" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Date Released</label>
+              <input type="date" class="form-control" id="clearReleased">
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Status</label>
+            <select class="form-select" id="clearStatus">
+              <option>Pending</option>
+              <option>In Progress</option>
+              <option>Completed</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+      </div>
+      <div class="table-section">
+        <h5>Recent Clearances</h5>
+        <table class="table table-bordered" id="clearTable">
+          <thead><tr><th>Name</th><th>Type</th><th>Date Requested</th><th>Date Released</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Complaints Section -->
+    <div id="complaints" class="section">
+      <button class="btn btn-secondary mb-3" onclick="goBack()">← Back</button>
+      <h3>Complaints</h3>
+      <div class="form-section">
+        <form id="compForm">
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label class="form-label">Complainant Name</label>
+              <input type="text" class="form-control" id="compName" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Complaint Type</label>
+              <input type="text" class="form-control" id="compType" required>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" id="compDesc" rows="3" required></textarea>
+          </div>
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label class="form-label">Date Filed</label>
+              <input type="date" class="form-control" id="compDate" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Status</label>
+              <select class="form-select" id="compStatus">
+                <option>Pending</option>
+                <option>In Progress</option>
+                <option>Resolved</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+      </div>
+      <div class="table-section">
+        <h5>Recent Complaints</h5>
+        <table class="table table-bordered" id="compTable">
+          <thead><tr><th>Name</th><th>Type</th><th>Description</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const storageKey = 'userPortalData_v1';
+    let data = JSON.parse(localStorage.getItem(storageKey) || '{"certificates":[],"clearances":[],"complaints":[]}');
+
+    function save(){ localStorage.setItem(storageKey, JSON.stringify(data)); }
+
+    function openSection(id){
+      document.getElementById('dashboard').style.display='none';
+      document.querySelectorAll('.section').forEach(s=>s.classList.remove('active-section'));
+      document.getElementById(id).classList.add('active-section');
+      renderTable(id);
+    }
+    function goBack(){
+      document.querySelectorAll('.section').forEach(s=>s.classList.remove('active-section'));
+      document.getElementById('dashboard').style.display='flex';
+    }
+
+    function renderTable(section){
+      const tbody = document.querySelector(`#${section} table tbody`);
+      tbody.innerHTML='';
+      data[section].forEach((r,i)=>{
+        const tr=document.createElement('tr');
+        let cells='';
+        if(section==='certificates'){
+          cells=`<td>${r.name}</td><td>${r.address}</td><td>${r.purpose}</td><td>${r.date}</td><td>${r.status}</td>`;
+        } else if(section==='clearances'){
+          cells=`<td>${r.name}</td><td>${r.type}</td><td>${r.requested}</td><td>${r.released}</td><td>${r.status}</td>`;
+        } else {
+          cells=`<td>${r.name}</td><td>${r.type}</td><td>${r.desc}</td><td>${r.date}</td><td>${r.status}</td>`;
+        }
+        tr.innerHTML=cells+`<td><button class='btn btn-sm btn-warning me-1' onclick='editEntry("${section}",${i})'>Edit</button><button class='btn btn-sm btn-danger' onclick='deleteEntry("${section}",${i})'>Delete</button></td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Handlers for forms
+    document.getElementById('certForm').addEventListener('submit',e=>{
+      e.preventDefault();
+      const r={name:certName.value,address:certAddress.value,purpose:certPurpose.value,date:certDate.value,status:certStatus.value};
+      data.certificates.push(r); save(); renderTable('certificates'); e.target.reset();
+    });
+    document.getElementById('clearForm').addEventListener('submit',e=>{
+      e.preventDefault();
+      const r={name:clearName.value,type:clearType.value,requested:clearRequested.value,released:clearReleased.value,status:clearStatus.value};
+      data.clearances.push(r); save(); renderTable('clearances'); e.target.reset();
+    });
+    document.getElementById('compForm').addEventListener('submit',e=>{
+      e.preventDefault();
+      const r={name:compName.value,type:compType.value,desc:compDesc.value,date:compDate.value,status:compStatus.value};
+      data.complaints.push(r); save(); renderTable('complaints'); e.target.reset();
+    });
+
+    function editEntry(section,i){
+      const r=data[section][i];
+      let newVals={};
+      if(section==='certificates'){
+        newVals.name=prompt('Full Name:',r.name)||r.name;
+        newVals.address=prompt('Address:',r.address)||r.address;
+        newVals.purpose=prompt('Purpose:',r.purpose)||r.purpose;
+        newVals.date=prompt('Date Issued:',r.date)||r.date;
+        newVals.status=prompt('Status:',r.status)||r.status;
+      } else if(section==='clearances'){
+        newVals.name=prompt('Full Name:',r.name)||r.name;
+        newVals.type=prompt('Clearance Type:',r.type)||r.type;
+        newVals.requested=prompt('Date Requested:',r.requested)||r.requested;
+        newVals.released=prompt('Date Released:',r.released)||r.released;
+        newVals.status=prompt('Status:',r.status)||r.status;
+      } else {
+        newVals.name=prompt('Complainant Name:',r.name)||r.name;
+        newVals.type=prompt('Complaint Type:',r.type)||r.type;
+        newVals.desc=prompt('Description:',r.desc)||r.desc;
+        newVals.date=prompt('Date Filed:',r.date)||r.date;
+        newVals.status=prompt('Status:',r.status)||r.status;
+      }
+      data[section][i]=newVals; save(); renderTable(section);
+    }
+
+    function deleteEntry(section,i){
+      if(confirm('Delete this entry?')){
+        data[section].splice(i,1); save(); renderTable(section);
+      }
+    }
+    function syncToAdmin() {
+  const userData = JSON.parse(localStorage.getItem('userPortalData_v1') || '{}');
+  const adminData = JSON.parse(localStorage.getItem('admin_tables_v1') || '{"certificates":[],"clearances":[],"complaints":[],"deleted":[]}');
+
+  // Convert and merge data
+  adminData.certificates = userData.certificates.map(c => ({
+    profile: c.name,
+    vat: c.address, // you can map this however you want
+    created: c.date,
+    status: c.status
+  }));
+
+  adminData.clearances = userData.clearances.map(c => ({
+    profile: c.name,
+    vat: c.type,
+    created: c.requested,
+    status: c.status
+  }));
+
+  adminData.complaints = userData.complaints.map(c => ({
+    first: c.name,
+    type: c.type,
+    progress: 0,
+    deadline: c.date
+  }));
+
+  localStorage.setItem('admin_tables_v1', JSON.stringify(adminData));
+}
+
+// Run sync every time the user saves something
+['certForm', 'clearForm', 'compForm'].forEach(formId => {
+  const form = document.getElementById(formId);
+  if(form){
+    form.addEventListener('submit', () => syncToAdmin());
+  }
+});
+
+  </script>
+</body>
+</html>

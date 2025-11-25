@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin — Editable Tables (Certificates / Clearances / Complaints)</title>
+  <!-- Using Bootstrap CDN for quick styling (you can replace with your template CSS) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body{padding:20px;background:#f6f7fb}
+    .table-toolbar{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+    .cell-editable{min-width:80px}
+    .badge-small{padding:.35em .5em;font-size:.75em}
+    .deleted-row{background:#fff3f3}
+    .hidden{display:none}
+    .table-responsive{max-height:520px;overflow:auto}
+    .controls {white-space:nowrap}
+    td[contenteditable="true"]{outline: none;}
+    .select-view{min-width:200px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2 class="mb-3">Admin</h2>
+
+    <div class="mb-3 d-flex justify-content-between align-items-center">
+      <div class="table-toolbar">
+        <div class="btn-group">
+          <button id="addRowBtn" class="btn btn-success">Add Row</button>
+          <button id="deleteSelectedBtn" class="btn btn-danger">Delete Selected</button>
+          <button id="restoreSelectedBtn" class="btn btn-primary hidden">Restore Selected (Deleted)</button>
+          <button id="permDeleteSelectedBtn" class="btn btn-outline-danger hidden">Permanently Delete Selected</button>
+        </div>
+        <div class="form-check ms-2">
+          <input class="form-check-input" type="checkbox" value="" id="selectAllCheckbox">
+          <label class="form-check-label" for="selectAllCheckbox">Select All</label>
+        </div>
+      </div>
+
+      <div class="d-flex gap-2 align-items-center">
+        <label class="me-2 mb-0">View</label>
+        <select id="viewSelect" class="form-select select-view">
+          <option value="main">Main Tables (Certificates / Clearances / Complaints)</option>
+          <option value="deleted">Deleted Records</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Tabs for the three tables -->
+    <ul class="nav nav-tabs mb-3" id="tablesTab" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="cert-tab" data-bs-toggle="tab" data-table="certificates" type="button" role="tab">Certificates</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="clear-tab" data-bs-toggle="tab" data-table="clearances" type="button" role="tab">Clearances</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="comp-tab" data-bs-toggle="tab" data-table="complaints" type="button" role="tab">Complaints</button>
+      </li>
+    </ul>
+
+    <div id="mainView">
+      <div class="tab-content">
+        <!-- Certificates -->
+        <div class="tab-pane fade show active" id="certificatesPane" role="tabpanel">
+          <div class="card mb-3">
+            <div class="card-body">
+              <h5 class="card-title">Certificates Table</h5>
+              <div class="table-responsive">
+                <table class="table table-bordered table-sm" id="certTable">
+                  <thead class="table-light">
+                    <tr>
+                      <th style="width:40px"></th>
+                      <th>Profile</th>
+                      <th>VatNo.</th>
+                      <th>Created</th>
+                      <th>Status</th>
+                      <th style="width:120px">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clearances -->
+        <div class="tab-pane fade" id="clearancesPane" role="tabpanel">
+          <div class="card mb-3">
+            <div class="card-body">
+              <h5 class="card-title">Clearance Table</h5>
+              <div class="table-responsive">
+                <table class="table table-bordered table-sm" id="clearTable">
+                  <thead class="table-light">
+                    <tr>
+                      <th style="width:40px"></th>
+                      <th>Profile</th>
+                      <th>VatNo.</th>
+                      <th>Created</th>
+                      <th>Status</th>
+                      <th style="width:120px">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Complaints -->
+        <div class="tab-pane fade" id="complaintsPane" role="tabpanel">
+          <div class="card mb-3">
+            <div class="card-body">
+              <h5 class="card-title">Complaints Table</h5>
+              <div class="table-responsive">
+                <table class="table table-bordered table-sm" id="compTable">
+                  <thead class="table-light">
+                    <tr>
+                      <th style="width:40px"></th>
+                      <th>User</th>
+                      <th>First name</th>
+                      <th>Progress</th>
+                      <th>Complain type</th>
+                      <th>Deadline</th>
+                      <th style="width:120px">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Deleted Records view (hidden by default) -->
+    <div id="deletedView" class="hidden">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Deleted Records</h5>
+          <p class="text-muted">Deleted records from any table are stored here. Restore or permanently delete records.</p>
+          <div class="table-responsive">
+            <table class="table table-bordered table-sm" id="deletedTable">
+              <thead class="table-light">
+                <tr>
+                  <th style="width:40px"></th>
+                  <th>Original Table</th>
+                  <th>Data (JSON)</th>
+                  <th>Deleted At</th>
+                  <th style="width:180px">Actions</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr>
+    <div class="text-muted small">Notes: Edits are saved automatically. Data is stored locally in your browser (localStorage). Use the "View" selector to switch between main tables and Deleted Records.</div>
+  </div>
+
+  <script>
+    window.addEventListener('storage', (e) => {
+  if (e.key === 'userPortalData_v1') {
+    // re-sync admin data when user updates
+    const userData = JSON.parse(e.newValue || '{}');
+    data.certificates = userData.certificates.map(c => ({
+      profile: c.name,
+      vat: c.address,
+      created: c.date,
+      status: c.status
+    }));
+    data.clearances = userData.clearances.map(c => ({
+      profile: c.name,
+      vat: c.type,
+      created: c.requested,
+      status: c.status
+    }));
+    data.complaints = userData.complaints.map(c => ({
+      first: c.name,
+      type: c.type,
+      progress: 0,
+      deadline: c.date
+    }));
+    saveData(data);
+    render();
+  }
+});
+
+    // Data model stored in localStorage under key 'admin_tables_v1'
+    const STORAGE_KEY = 'admin_tables_v1';
+
+    // Default seed data (based on the original file rows)
+    const seed = {
+      certificates: [
+        {profile:'Jacob', vat:'53275531', created:'12 May 2017', status:'Pending'},
+        {profile:'Messsy', vat:'53275532', created:'15 May 2017', status:'In progress'},
+        {profile:'John', vat:'53275533', created:'14 May 2017', status:'Fixed'},
+        {profile:'Peter', vat:'53275534', created:'16 May 2017', status:'Completed'},
+        {profile:'Dave', vat:'53275535', created:'20 May 2017', status:'In progress'}
+      ],
+      clearances: [
+        {profile:'Thorin', vat:'09763921', created:'9 June 2025', status:'in progress'},
+        {profile:'Mesi', vat:'73651928', created:'27 July 2025', status:'In progress'},
+        {profile:'Ryan', vat:'92538167', created:'16 November 2025', status:'Completed'},
+        {profile:'Cratos', vat:'47302837', created:'29 June 2025', status:'fixed'},
+        {profile:'Crane', vat:'91827364', created:'25 December 2025', status:'Pending'}
+      ],
+      complaints: [
+        {user_img:'face1.jpg', first:'Herman Beck', progress:45, type:'Noise', deadline:'May 15, 2015'},
+        {user_img:'face2.jpg', first:'Messsy Adam', progress:75, type:'Flooding', deadline:'July 1, 2015'},
+        {user_img:'face3.jpg', first:'John Richards', progress:90, type:'Noise', deadline:'Apr 12, 2015'},
+        {user_img:'face4.jpg', first:'Peter Meggik', progress:50, type:'Personal', deadline:'May 15, 2015'},
+        {user_img:'face5.jpg', first:'Edward', progress:35, type:'Robbery', deadline:'May 03, 2015'},
+        {user_img:'face6.jpg', first:'John Doe', progress:65, type:'Domestic', deadline:'April 05, 2015'},
+        {user_img:'face7.jpg', first:'Henry Tom', progress:20, type:'Estate', deadline:'June 16, 2015'}
+      ],
+      deleted: []
+    };
+
+    // Utilities to load/save data
+    function loadData(){
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw){
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+        return JSON.parse(JSON.stringify(seed));
+      }
+      try{ return JSON.parse(raw); } catch(e){
+        console.error('Failed to parse storage, resetting to seed', e);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+        return JSON.parse(JSON.stringify(seed));
+      }
+    }
+    function saveData(obj){ localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); }
+
+    // Current active data
+    let data = loadData();
+    let currentTable = 'certificates'; // which main table is active
+
+    // DOM refs
+    const certTbody = document.querySelector('#certTable tbody');
+    const clearTbody = document.querySelector('#clearTable tbody');
+    const compTbody = document.querySelector('#compTable tbody');
+    const deletedTbody = document.querySelector('#deletedTable tbody');
+    const addRowBtn = document.getElementById('addRowBtn');
+    const deleteSelectedBtn = document.getElementById('deleteSelectedBtn');
+    const restoreSelectedBtn = document.getElementById('restoreSelectedBtn');
+    const permDeleteSelectedBtn = document.getElementById('permDeleteSelectedBtn');
+    const selectAllCheckbox = document.getElementById('selectAllCheckbox');
+    const viewSelect = document.getElementById('viewSelect');
+
+    // Render functions
+    function render(){
+      renderTable(certTbody, 'certificates');
+      renderTable(clearTbody, 'clearances');
+      renderTable(compTbody, 'complaints');
+      renderDeleted();
+      toggleSelectAll(false);
+      saveData(data);
+    }
+
+    function createCheckbox(){
+      const cb = document.createElement('input'); cb.type='checkbox'; cb.className='row-select form-check-input'; return cb;
+    }
+
+    function renderTable(tbody, tableName){
+      tbody.innerHTML = '';
+      const arr = data[tableName] || [];
+      arr.forEach((row, idx)=>{
+        const tr = document.createElement('tr');
+
+        const tdSel = document.createElement('td');
+        tdSel.appendChild(createCheckbox());
+        tr.appendChild(tdSel);
+
+        if(tableName === 'complaints'){
+          const tdUser = document.createElement('td');
+          tdUser.innerHTML = '<img src="../../assets/images/faces/'+(row.user_img||'face1.jpg')+'" alt="image" style="width:36px;height:36px;border-radius:50%">';
+          tr.appendChild(tdUser);
+
+          const tdFirst = document.createElement('td'); tdFirst.contentEditable = true; tdFirst.className='cell-editable'; tdFirst.innerText = row.first || '';
+          tr.appendChild(tdFirst);
+
+          const tdProg = document.createElement('td'); tdProg.contentEditable = true; tdProg.className='cell-editable'; tdProg.innerText = row.progress || 0;
+          tr.appendChild(tdProg);
+
+          const tdType = document.createElement('td'); tdType.contentEditable = true; tdType.className='cell-editable'; tdType.innerText = row.type || '';
+          tr.appendChild(tdType);
+
+          const tdDeadline = document.createElement('td'); tdDeadline.contentEditable = true; tdDeadline.className='cell-editable'; tdDeadline.innerText = row.deadline || '';
+          tr.appendChild(tdDeadline);
+
+        } else {
+          const tdProfile = document.createElement('td'); tdProfile.contentEditable = true; tdProfile.className='cell-editable'; tdProfile.innerText = row.profile || '';
+          tr.appendChild(tdProfile);
+
+          const tdVat = document.createElement('td'); tdVat.contentEditable = true; tdVat.className='cell-editable'; tdVat.innerText = row.vat || '';
+          tr.appendChild(tdVat);
+
+          const tdCreated = document.createElement('td'); tdCreated.contentEditable = true; tdCreated.className='cell-editable'; tdCreated.innerText = row.created || '';
+          tr.appendChild(tdCreated);
+
+          const tdStatus = document.createElement('td'); tdStatus.contentEditable = true; tdStatus.className='cell-editable'; tdStatus.innerText = row.status || '';
+          tr.appendChild(tdStatus);
+        }
+
+        const tdActions = document.createElement('td'); tdActions.className='controls';
+        const saveBtn = document.createElement('button'); saveBtn.className='btn btn-sm btn-outline-success me-1'; saveBtn.innerText='Save';
+        const delBtn = document.createElement('button'); delBtn.className='btn btn-sm btn-outline-danger'; delBtn.innerText='Delete';
+        tdActions.appendChild(saveBtn); tdActions.appendChild(delBtn);
+        tr.appendChild(tdActions);
+
+        // action handlers
+        saveBtn.addEventListener('click', ()=>{ saveRowFromTr(tr, tableName, idx); });
+        delBtn.addEventListener('click', ()=>{ deleteRow(tableName, idx); });
+
+        // auto-save on blur for editable cells
+        tr.querySelectorAll('[contenteditable=true]').forEach(cell=>{
+          cell.addEventListener('blur', ()=>{ saveRowFromTr(tr, tableName, idx); });
+        });
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderDeleted(){
+      deletedTbody.innerHTML = '';
+      (data.deleted||[]).forEach((d, idx)=>{
+        const tr = document.createElement('tr');
+        const tdSel = document.createElement('td'); tdSel.appendChild(createCheckbox()); tr.appendChild(tdSel);
+        const tdOrig = document.createElement('td'); tdOrig.innerText = d.from || '';
+        tr.appendChild(tdOrig);
+        const tdJson = document.createElement('td'); tdJson.innerText = JSON.stringify(d.row); tdJson.style.maxWidth='420px'; tdJson.style.overflow='auto'; tr.appendChild(tdJson);
+        const tdWhen = document.createElement('td'); tdWhen.innerText = new Date(d.deletedAt).toLocaleString(); tr.appendChild(tdWhen);
+        const tdActions = document.createElement('td');
+        const restoreBtn = document.createElement('button'); restoreBtn.className='btn btn-sm btn-primary me-1'; restoreBtn.innerText='Restore';
+        const permBtn = document.createElement('button'); permBtn.className='btn btn-sm btn-outline-danger'; permBtn.innerText='Delete Permanently';
+        tdActions.appendChild(restoreBtn); tdActions.appendChild(permBtn); tr.appendChild(tdActions);
+
+        restoreBtn.addEventListener('click', ()=>{ restoreDeleted(idx); });
+        permBtn.addEventListener('click', ()=>{ permDelete(idx); });
+
+        deletedTbody.appendChild(tr);
+      });
+    }
+
+    // Save row data from a rendered tr to data model
+    function saveRowFromTr(tr, tableName, idx){
+      const cells = [...tr.querySelectorAll('td')];
+      // first td is checkbox, last is actions
+      try{
+        if(tableName === 'complaints'){
+          const first = cells[2].innerText.trim();
+          const progress = parseInt(cells[3].innerText.trim()) || 0;
+          const type = cells[4].innerText.trim();
+          const deadline = cells[5].innerText.trim();
+          data[tableName][idx] = { ...(data[tableName][idx]||{}), first, progress, type, deadline };
+        } else {
+          const profile = cells[1].innerText.trim();
+          const vat = cells[2].innerText.trim();
+          const created = cells[3].innerText.trim();
+          const status = cells[4].innerText.trim();
+          data[tableName][idx] = { ...(data[tableName][idx]||{}), profile, vat, created, status };
+        }
+        saveData(data);
+        // small visual confirmation
+        const btn = tr.querySelector('.btn-outline-success');
+        if(btn){ btn.innerText='Saved'; setTimeout(()=>btn.innerText='Save',900); }
+      } catch(e){ console.error('saveRowFromTr failed', e); }
+    }
+
+    // Add a new empty row to current active table
+    function addRow(tableName){
+      if(tableName === 'complaints'){
+        data[tableName].push({user_img:'face1.jpg', first:'', progress:0, type:'', deadline:''});
+      } else {
+        data[tableName].push({profile:'', vat:'', created:'', status:''});
+      }
+      render();
+      // focus newly added row cell
+      const tbody = getTbodyFor(tableName);
+      const lastTr = tbody.querySelector('tr:last-child');
+      if(lastTr){
+        const firstEditable = lastTr.querySelector('[contenteditable=true]');
+        if(firstEditable){ firstEditable.focus(); }
+      }
+    }
+
+    function getTbodyFor(name){
+      if(name==='certificates') return certTbody;
+      if(name==='clearances') return clearTbody;
+      if(name==='complaints') return compTbody;
+      return null;
+    }
+
+    // Delete (move to deleted) row
+    function deleteRow(tableName, idx){
+      const row = data[tableName].splice(idx,1)[0];
+      data.deleted.unshift({from:tableName, row, deletedAt: new Date().toISOString()});
+      render();
+    }
+
+    // Bulk delete selected in a table
+    function deleteSelectedIn(tableName){
+      const tbody = getTbodyFor(tableName);
+      if(!tbody) return;
+      const rows = [...tbody.querySelectorAll('tr')].reverse(); // reverse so indexes remain valid when splicing
+      rows.forEach((tr, i)=>{
+        const idx = rows.length - 1 - i; // not precise index — we compute using position
+      });
+      // Better: gather indexes by checking position of tr within tbody
+      const selectedIndexes = [];
+      [...tbody.querySelectorAll('tr')].forEach((tr, idx)=>{
+        const cb = tr.querySelector('.row-select'); if(cb && cb.checked) selectedIndexes.push(idx);
+      });
+      if(selectedIndexes.length===0) return;
+      // remove from end
+      selectedIndexes.sort((a,b)=>b-a).forEach(i=>{
+        const row = data[tableName].splice(i,1)[0];
+        data.deleted.unshift({from:tableName, row, deletedAt: new Date().toISOString()});
+      });
+      render();
+    }
+
+    // Bulk restore selected in deleted view
+    function restoreSelectedDeleted(){
+      const rows = [...deletedTbody.querySelectorAll('tr')];
+      const selected = [];
+      rows.forEach((tr, idx)=>{ const cb = tr.querySelector('.row-select'); if(cb && cb.checked) selected.push(idx); });
+      if(selected.length===0) return;
+      selected.sort((a,b)=>b-a).forEach(i=>{ restoreDeleted(i); });
+      render();
+    }
+
+    function permDeleteSelected(){
+      const rows = [...deletedTbody.querySelectorAll('tr')];
+      const selected = [];
+      rows.forEach((tr, idx)=>{ const cb = tr.querySelector('.row-select'); if(cb && cb.checked) selected.push(idx); });
+      if(selected.length===0) return;
+      selected.sort((a,b)=>b-a).forEach(i=>{ permDelete(i); });
+      render();
+    }
+
+    // Restore single deleted row by index in data.deleted
+    function restoreDeleted(idx){
+      const item = data.deleted.splice(idx,1)[0];
+      if(!item) return;
+      data[item.from].push(item.row);
+      render();
+    }
+
+    // Permanently delete a deleted item
+    function permDelete(idx){
+      data.deleted.splice(idx,1);
+      render();
+    }
+
+    // Toggle view between main and deleted
+    function setView(view){
+      if(view === 'deleted'){
+        document.getElementById('mainView').classList.add('hidden');
+        document.getElementById('deletedView').classList.remove('hidden');
+        addRowBtn.classList.add('hidden');
+        deleteSelectedBtn.classList.add('hidden');
+        restoreSelectedBtn.classList.remove('hidden');
+        permDeleteSelectedBtn.classList.remove('hidden');
+      } else {
+        document.getElementById('mainView').classList.remove('hidden');
+        document.getElementById('deletedView').classList.add('hidden');
+        addRowBtn.classList.remove('hidden');
+        deleteSelectedBtn.classList.remove('hidden');
+        restoreSelectedBtn.classList.add('hidden');
+        permDeleteSelectedBtn.classList.add('hidden');
+      }
+    }
+
+    // Helpers for select-all checkbox
+    function toggleSelectAll(checked){ selectAllCheckbox.checked = checked; updateAllRowCheckboxes(checked); }
+    function updateAllRowCheckboxes(checked){ document.querySelectorAll('.row-select').forEach(cb=>cb.checked=checked); }
+
+    // Event bindings
+    document.getElementById('tablesTab').addEventListener('click', (e)=>{
+      const btn = e.target.closest('[data-table]');
+      if(!btn) return;
+      currentTable = btn.getAttribute('data-table');
+      // switch active tab (Bootstrap won't be loaded via JS here)
+      document.querySelectorAll('#tablesTab .nav-link').forEach(n=>n.classList.remove('active'));
+      btn.classList.add('active');
+      // show corresponding pane
+      document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('show','active'));
+      if(currentTable==='certificates') document.getElementById('certificatesPane').classList.add('show','active');
+      if(currentTable==='clearances') document.getElementById('clearancesPane').classList.add('show','active');
+      if(currentTable==='complaints') document.getElementById('complaintsPane').classList.add('show','active');
+    });
+
+    addRowBtn.addEventListener('click', ()=>{ addRow(currentTable); });
+    deleteSelectedBtn.addEventListener('click', ()=>{ deleteSelectedIn(currentTable); });
+    restoreSelectedBtn.addEventListener('click', ()=>{ restoreSelectedDeleted(); });
+    permDeleteSelectedBtn.addEventListener('click', ()=>{ permDeleteSelected(); });
+
+    selectAllCheckbox.addEventListener('change', (e)=>{ updateAllRowCheckboxes(e.target.checked); });
+
+    viewSelect.addEventListener('change', (e)=>{ setView(e.target.value); });
+
+    // initial render
+    render();
+
+    // Expose some functions to console for debugging
+    window.ADMIN_TABLES = data;
+    window.renderAdmin = render;
+  </script>
+</body>
+</html>
