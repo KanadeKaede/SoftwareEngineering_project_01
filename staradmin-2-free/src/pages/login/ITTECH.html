@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact IT Technicians</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Custom Styles + Animation -->
+  <style>
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInText {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -1000px 0; }
+      100% { background-position: 1000px 0; }
+    }
+
+    @keyframes messageSlideIn {
+      from { opacity: 0; transform: translateX(-20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      background-size: 200% 200%;
+      animation: gradientShift 15s ease infinite;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: #fff;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .it-container {
+      background: rgba(255,255,255,0.98);
+      color: #111;
+      border-radius: 20px;
+      padding: 0;
+      width: 100%;
+      max-width: 900px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      animation: slideFade 1s ease forwards;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 600px;
+    }
+
+    .it-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 25px 30px;
+      border-radius: 20px 20px 0 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .it-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+      animation: shimmer 3s infinite;
+    }
+
+    .it-header h2 {
+      margin: 0;
+      font-weight: 800;
+      color: white;
+      font-size: 1.8rem;
+      animation: fadeInText 1s ease forwards;
+    }
+
+    .it-header p {
+      margin: 5px 0 0 0;
+      color: rgba(255,255,255,0.9);
+      font-size: 0.95rem;
+    }
+
+    .main-content {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .technician-list {
+      width: 280px;
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+      border-right: 2px solid rgba(102, 126, 234, 0.2);
+      overflow-y: auto;
+      padding: 15px;
+    }
+
+    .technician-list h5 {
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 15px;
+      font-size: 1rem;
+    }
+
+    .tech-item {
+      background: white;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+      position: relative;
+    }
+
+    .tech-item:hover {
+      transform: translateX(5px);
+      border-color: rgba(102, 126, 234, 0.5);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+    }
+
+    .tech-item.active {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.15), rgba(118, 75, 162, 0.15));
+      border-color: #667eea;
+      transform: translateX(5px);
+    }
+
+    .tech-item .name {
+      font-weight: 600;
+      color: #1f2937;
+      margin-bottom: 3px;
+    }
+
+    .tech-item .role {
+      font-size: 0.85rem;
+      color: #6b7280;
+    }
+
+    .tech-item .status {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #10b981;
+      animation: pulse 2s infinite;
+    }
+
+    .chat-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: white;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 25px;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #fafbfc 0%, #ffffff 100%);
+    }
+
+    .chat-messages::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .chat-messages::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 10px;
+    }
+
+    .chat-messages::-webkit-scrollbar-thumb {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 10px;
+    }
+
+    .message {
+      margin-bottom: 15px;
+      animation: messageSlideIn 0.4s ease;
+      max-width: 70%;
+    }
+
+    .message.user {
+      margin-left: auto;
+      text-align: right;
+    }
+
+    .message .bubble {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 18px;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      word-wrap: break-word;
+    }
+
+    .message.user .bubble {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-bottom-right-radius: 4px;
+    }
+
+    .message.tech .bubble {
+      background: #f3f4f6;
+      color: #1f2937;
+      border-bottom-left-radius: 4px;
+    }
+
+    .message .time {
+      font-size: 0.75rem;
+      color: #9ca3af;
+      margin-top: 4px;
+    }
+
+    .chat-input-area {
+      padding: 20px 25px;
+      background: white;
+      border-top: 2px solid rgba(102, 126, 234, 0.1);
+    }
+
+    .input-wrapper {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .message-input {
+      flex: 1;
+      border: 2px solid rgba(102, 126, 234, 0.2);
+      border-radius: 25px;
+      padding: 12px 20px;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .message-input:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+      background: white;
+    }
+
+    .send-btn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    }
+
+    .send-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .send-btn:active {
+      transform: scale(0.95);
+    }
+
+    .back-btn {
+      position: absolute;
+      top: 25px;
+      right: 30px;
+      padding: 8px 20px;
+      border-radius: 25px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+      color: white;
+    }
+
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      color: #9ca3af;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .empty-state-icon {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      opacity: 0.3;
+    }
+
+    .empty-state h4 {
+      font-weight: 600;
+      color: #6b7280;
+      margin-bottom: 10px;
+    }
+
+    .empty-state p {
+      color: #9ca3af;
+    }
+
+    @media (max-width: 768px) {
+      .it-container {
+        height: 100vh;
+        max-height: 100vh;
+        border-radius: 0;
+      }
+
+      .technician-list {
+        width: 100%;
+        border-right: none;
+        border-bottom: 2px solid rgba(102, 126, 234, 0.2);
+        max-height: 200px;
+      }
+
+      .main-content {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="it-container">
+    <div class="it-header">
+      <h2>IT Support Center</h2>
+      <p>Send a message to our technicians</p>
+      <a href="login.html" class="back-btn">← Back</a>
+    </div>
+
+    <div class="main-content">
+      <div class="technician-list">
+        <h5>Available Technicians</h5>
+        <div class="tech-item active" onclick="selectTech('john', 'John Doe', 'Senior IT Support')">
+          <div class="status"></div>
+          <div class="name">John Doe</div>
+          <div class="role">Senior IT Support</div>
+        </div>
+        <div class="tech-item" onclick="selectTech('jane', 'Jane Smith', 'Network Specialist')">
+          <div class="status"></div>
+          <div class="name">Jane Smith</div>
+          <div class="role">Network Specialist</div>
+        </div>
+        <div class="tech-item" onclick="selectTech('mike', 'Mike Johnson', 'Systems Administrator')">
+          <div class="status"></div>
+          <div class="name">Mike Johnson</div>
+          <div class="role">Systems Administrator</div>
+        </div>
+      </div>
+
+      <div class="chat-area">
+        <div class="chat-messages" id="chatMessages">
+          <div class="empty-state">
+            <div class="empty-state-icon">💬</div>
+            <h4>Start a Conversation</h4>
+            <p>Select a technician and send a message to get help</p>
+          </div>
+        </div>
+
+        <div class="chat-input-area">
+          <div class="input-wrapper">
+            <input 
+              type="text" 
+              class="message-input" 
+              id="messageInput" 
+              placeholder="Type your message..."
+              onkeypress="handleKeyPress(event)"
+            >
+            <button class="send-btn" onclick="sendMessage()">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'it_support_messages';
+    let currentTech = 'john';
+    let currentTechName = 'John Doe';
+    let messages = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+
+    // Initialize message storage for each tech if not exists
+    if (!messages.john) messages.john = [];
+    if (!messages.jane) messages.jane = [];
+    if (!messages.mike) messages.mike = [];
+
+    function saveMessages() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+    }
+
+    function selectTech(techId, name, role) {
+      currentTech = techId;
+      currentTechName = name;
+      
+      // Update active state
+      document.querySelectorAll('.tech-item').forEach(item => {
+        item.classList.remove('active');
+      });
+      event.currentTarget.classList.add('active');
+      
+      // Load messages for this tech
+      displayMessages();
+    }
+
+    function displayMessages() {
+      const chatContainer = document.getElementById('chatMessages');
+      const techMessages = messages[currentTech] || [];
+      
+      if (techMessages.length === 0) {
+        chatContainer.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">💬</div>
+            <h4>Start a Conversation with ${currentTechName}</h4>
+            <p>Send a message to get help with your IT issues</p>
+          </div>
+        `;
+        return;
+      }
+      
+      chatContainer.innerHTML = '';
+      techMessages.forEach(msg => {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message ${msg.sender}`;
+        messageDiv.innerHTML = `
+          <div class="bubble">${msg.text}</div>
+          <div class="time">${msg.time}</div>
+        `;
+        chatContainer.appendChild(messageDiv);
+      });
+      
+      // Scroll to bottom
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+
+    function sendMessage() {
+      const input = document.getElementById('messageInput');
+      const text = input.value.trim();
+      
+      if (!text) return;
+      
+      const now = new Date();
+      const time = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+      
+      // Add user message
+      messages[currentTech].push({
+        sender: 'user',
+        text: text,
+        time: time,
+        timestamp: now.getTime()
+      });
+      
+      saveMessages();
+      displayMessages();
+      
+      // Clear input
+      input.value = '';
+      
+      // Simulate tech response after 2 seconds (optional)
+      setTimeout(() => {
+        const responses = [
+          "Thanks for reaching out! I'll look into this right away.",
+          "Got it! Let me check on that for you.",
+          "I understand. I'll help you resolve this issue.",
+          "Thanks for the information. I'm on it!",
+          "I'll get back to you shortly with a solution."
+        ];
+        const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+        
+        messages[currentTech].push({
+          sender: 'tech',
+          text: randomResponse,
+          time: new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }),
+          timestamp: new Date().getTime()
+        });
+        
+        saveMessages();
+        displayMessages();
+      }, 2000);
+    }
+
+    function handleKeyPress(event) {
+      if (event.key === 'Enter') {
+        sendMessage();
+      }
+    }
+
+    // Initialize on load
+    displayMessages();
+  </script>
+
+</body>
+</html>

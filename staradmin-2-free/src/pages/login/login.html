@@ -1,185 +1,290 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <!-- Required meta tags -->
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>Star Admin2 </title>
-    <!-- plugins:css -->
-    <link rel="stylesheet" href="../../assets/vendors/feather/feather.css">
-    <link rel="stylesheet" href="../../assets/vendors/mdi/css/materialdesignicons.min.css">
-    <link rel="stylesheet" href="../../assets/vendors/ti-icons/css/themify-icons.css">
-    <link rel="stylesheet" href="../../assets/vendors/font-awesome/css/font-awesome.min.css">
-    <link rel="stylesheet" href="../../assets/vendors/typicons/typicons.css">
-    <link rel="stylesheet" href="../../assets/vendors/simple-line-icons/css/simple-line-icons.css">
-    <link rel="stylesheet" href="../../assets/vendors/css/vendor.bundle.base.css">
-    <link rel="stylesheet" href="../../assets/vendors/bootstrap-datepicker/bootstrap-datepicker.min.css">
-    <!-- endinject -->
-    <!-- Plugin css for this page -->
-    <!-- End plugin css for this page -->
-    <!-- inject:css -->
-    <link rel="stylesheet" href="../../assets/css/style.css">
-    <!-- endinject -->
-    <link rel="shortcut icon" href="../../assets/images/favicon.png" />
-  </head>
-  <body>
-    <div class="container-scroller">
-      <div class="container-fluid page-body-wrapper full-page-wrapper">
-        <div class="content-wrapper d-flex align-items-center auth px-0">
-          <div class="row w-100 mx-0">
-            <div class="col-lg-4 mx-auto">
-              <div class="auth-form-light text-left py-5 px-4 px-sm-5">
-               <!--Logo shit dini-->
-                <h4>Hello! let's get started</h4>
-                <h6 class="fw-light">Sign in to continue.</h6>
-                <form class="pt-3">
-                  <div class="form-group">
-                    <input type="email" class="form-control form-control-lg" id="exampleInputEmail1" placeholder="Username">
-                  </div>
-                  <div class="form-group">
-                    <input type="password" class="form-control form-control-lg" id="exampleInputPassword1" placeholder="Password">
-                  </div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Profiling System Login</title>
 
-                  <!--Here lies the Headache-->
-                  <div class="mt-3 d-grid gap-2">
-                    <a class="btn btn-block btn-primary btn-lg fw-medium auth-form-btn" href="../../pages/tables/Basic table user.html">Sign In </a>
-                  </div>
-                  <div class="my-2 d-flex justify-content-between align-items-center">
-                    <div class="form-check">
-                      <label class="form-check-label text-muted">
-                        <input type="checkbox" class="form-check-input"> Keep me signed in </label>
-                    </div>
-                    <a href="#" class="auth-link text-black">Forgot password?</a>
-                  </div>
-                  <div class="mb-2 d-grid gap-2">
-                    <a href="../../pages/tables/basic-table.html" class="btn btn-block btn-facebook auth-form-btn">
-                     Sign in as Admin </a>
+  <!-- plugins:css (DO NOT TOUCH LINKS) -->
+  <link rel="stylesheet" href="../../assets/vendors/feather/feather.css">
+  <link rel="stylesheet" href="../../assets/vendors/mdi/css/materialdesignicons.min.css">
+  <link rel="stylesheet" href="../../assets/vendors/ti-icons/css/themify-icons.css">
+  <link rel="stylesheet" href="../../assets/vendors/font-awesome/css/font-awesome.min.css">
+  <link rel="stylesheet" href="../../assets/vendors/typicons/typicons.css">
+  <link rel="stylesheet" href="../../assets/vendors/simple-line-icons/css/simple-line-icons.css">
+  <link rel="stylesheet" href="../../assets/vendors/css/vendor.bundle.base.css">
+  <link rel="stylesheet" href="../../assets/vendors/bootstrap-datepicker/bootstrap-datepicker.min.css">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="shortcut icon" href="../../assets/images/favicon.png" />
 
-                  </div>
-                  <div class="text-center mt-4 fw-light"> Don't have an account? <a>Contact your IT technician</a>
-                  </div>
-                </form>
-              </div>
+  <!-- MODERN DESIGN + ANIMATION -->
+  <style>
+
+body {
+  background:
+    linear-gradient(135deg, rgba(29,38,113,0.7), rgba(195,55,100,0.7)),
+    url("C:\Users\Admin\Downloads\Compressed\staradmin-2-free\staradmin-2-free\staradmin-2-free\dist\pages\image\Bulan logo.jpg") no-repeat center center fixed;
+  background-size: cover;
+  min-height: 100vh;
+}
+
+.auth-form-light {
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+  animation: slideFadeScale 0.9s ease;
+}
+
+@keyframes slideFadeScale {
+  from { opacity: 0; transform: translateY(40px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.profile-icon {
+  font-size: 52px;
+  color: #5867dd;
+  text-align: center;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.85; }
+}
+
+.system-title {
+  text-align: center;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #343a40;
+  margin-top: 10px;
+  animation: fadeInText 1s ease forwards;
+}
+
+.system-subtitle {
+  text-align: center;
+  font-size: 14px;
+  color: #6c757d;
+  margin-bottom: 25px;
+  animation: fadeInText 1.2s ease forwards;
+}
+
+@keyframes fadeInText {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.form-control {
+  border-radius: 12px;
+  transition: all 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-control:focus {
+  border-color: #5867dd;
+  box-shadow: 0 0 10px rgba(88, 103, 221, 0.4);
+  animation: glow 0.3s ease-in-out;
+}
+
+@keyframes glow {
+  0% { box-shadow: 0 0 0 rgba(88, 103, 221, 0); }
+  50% { box-shadow: 0 0 15px rgba(88, 103, 221, 0.6); }
+  100% { box-shadow: 0 0 10px rgba(88, 103, 221, 0.4); }
+}
+
+.auth-form-btn {
+  border-radius: 14px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.auth-form-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  animation: bounce 0.3s;
+}
+
+@keyframes bounce {
+  0% { transform: translateY(-3px) scale(1.05); }
+  50% { transform: translateY(-6px) scale(1.1); }
+  100% { transform: translateY(-3px) scale(1.05); }
+}
+
+.auth-link {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  transition: color 0.3s ease;
+}
+
+.auth-link::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: #5867dd;
+  transform-origin: bottom right;
+  transition: transform 0.3s ease-out;
+}
+
+.auth-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+</style>
+
+</head>
+
+<body>
+<div class="container-scroller">
+  <div class="container-fluid page-body-wrapper full-page-wrapper">
+    <div class="content-wrapper d-flex align-items-center auth px-0">
+      <div class="row w-100 mx-0">
+        <div class="col-lg-4 mx-auto">
+          <div class="auth-form-light text-left py-5 px-4 px-sm-5">
+
+            <!-- PROFILING SYSTEM HEADER -->
+            <div class="profile-icon">
+              <i class="mdi mdi-account-circle"></i>
             </div>
+            <div class="system-title">Profiling System</div>
+            <div class="system-subtitle">Secure User Access & Management</div>
+
+            <form class="pt-3">
+              <div class="form-group">
+                <input type="email" class="form-control form-control-lg"
+                       id="exampleInputEmail1" placeholder="Username">
+              </div>
+
+              <div class="form-group">
+                <input type="password" class="form-control form-control-lg"
+                       id="exampleInputPassword1" placeholder="Password">
+              </div>
+
+             <div class="mt-3 d-grid gap-2">
+  <button type="button"
+          class="btn btn-block btn-primary btn-lg fw-medium auth-form-btn"
+          id="userLoginBtn">
+    Sign In
+  </button>
+</div>
+
+<div class="mb-2 d-grid gap-2">
+  <button type="button"
+          class="btn btn-block btn-dark auth-form-btn"
+          id="adminLoginBtn">
+    Sign in as Admin
+  </button>
+</div>
+              </div>
+
+              <div class="mb-2 d-grid gap-2"
+                </a>
+              </div>
+
+          <div class="text-center mt-4 fw-light">Don’t have an account? 
+              <a href="ITTECH.html" class="auth-link">Contact your IT technician</a>
+          </div>
+            </form>
+
           </div>
         </div>
-        <!-- content-wrapper dito -->
       </div>
-      <!-- page-body-wrapper dito yawa -->
     </div>
-    <!-- container-hell yeah -->
+  </div>
+</div>
 
-    
-    <!-- plugins:js agay -->
-    <script src="../../assets/vendors/js/vendor.bundle.base.js"></script>
-    <script src="../../assets/vendors/bootstrap-datepicker/bootstrap-datepicker.min.js"></script>
-    <!-- endinject -->
+<!-- plugins:js (DO NOT TOUCH LINKS) -->
+<script src="../../assets/vendors/js/vendor.bundle.base.js"></script>
+<script src="../../assets/vendors/bootstrap-datepicker/bootstrap-datepicker.min.js"></script>
+<script src="../../assets/js/off-canvas.js"></script>
+<script src="../../assets/js/template.js"></script>
+<script src="../../assets/js/settings.js"></script>
+<script src="../../assets/js/hoverable-collapse.js"></script>
+<script src="../../assets/js/todolist.js"></script>
 
-    <!-- Plugin js(part 2) for this page -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const emailInput = document.getElementById("exampleInputEmail1");
+  const passwordInput = document.getElementById("exampleInputPassword1");
 
+  const userBtn = document.getElementById("userLoginBtn");
+  const adminBtn = document.getElementById("adminLoginBtn");
 
-    <!-- End plugin js for this page -->
+  // Error message
+  const errorMessage = document.createElement("div");
+  errorMessage.style.color = "red";
+  errorMessage.style.marginTop = "10px";
+  errorMessage.style.fontSize = "14px";
+  errorMessage.style.display = "none";
+  passwordInput.parentElement.appendChild(errorMessage);
 
+  const USERS = [
+    { email: "EJMape@gmail.com", password: "123456", role: "user" },
+    { email: "KevinJalil", password: "wasd", role: "user" },
+    { email: "Admin", password: "Admin", role: "admin" }
+  ];
 
-    <!-- inject:js -->
-    <script src="../../assets/js/off-canvas.js"></script>
-    <script src="../../assets/js/template.js"></script>
-    <script src="../../assets/js/settings.js"></script>
-    <script src="../../assets/js/hoverable-collapse.js"></script>
-    <script src="../../assets/js/todolist.js"></script>
-    <!-- endinject -->
+  function showError(msg) {
+    errorMessage.textContent = msg;
+    errorMessage.style.display = "block";
+  }
 
-    <!--Some shit would be here just in case-->
-
-    <script>
-  document.addEventListener("DOMContentLoaded", function() {
-    const emailInput = document.getElementById("exampleInputEmail1");
-    const passwordInput = document.getElementById("exampleInputPassword1");
-    const signInButton = document.querySelector(".auth-form-btn.btn-primary");
-    const adminSignInButton = document.querySelector(".btn-facebook.auth-form-btn");
-
-    const errorMessage = document.createElement("div");
-    errorMessage.style.color = "red";
-    errorMessage.style.marginTop = "10px";
-    errorMessage.style.fontSize = "14px";
+  function clearError() {
     errorMessage.style.display = "none";
-    passwordInput.parentElement.insertAdjacentElement("afterend", errorMessage);
+  }
 
-    // Allowed users or whitelist
-    const ALLOWED_USERS = [
-      { email: "EJMape@gmail.com", password: "123456", role: "user" },
-      { email: "KevinJalil", password: "wasd", role: "user" },
-      { email: "Admin", password: "Admin", role: "admin" }
-    ];
+  function saveLogin(user) {
+    const history = JSON.parse(localStorage.getItem("loginHistory")) || [];
+    history.push({
+      email: user.email,
+      role: user.role,
+      time: new Date().toLocaleString()
+    });
+    localStorage.setItem("loginHistory", JSON.stringify(history));
+  }
 
-    // Show/hide error message(shesh)
-    function showError(message) {
-      errorMessage.textContent = message;
-      errorMessage.style.display = "block";
-    }
-    function clearError() {
-      errorMessage.textContent = "";
-      errorMessage.style.display = "none";
-    }
+  function login(roleRequested) {
+    clearError();
 
-    // Function to record access in localStorage(dilimaalamonline)
-    function recordAccess(user) {
-      const history = JSON.parse(localStorage.getItem("loginHistory")) || [];
-      history.push({
-        email: user.email,
-        role: user.role,
-        timestamp: new Date().toLocaleString()
-      });
-      localStorage.setItem("loginHistory", JSON.stringify(history));
+    const email = emailInput.value.trim();
+    const password = passwordInput.value.trim();
+
+    if (!email || !password) {
+      showError("Please fill in all fields.");
+      return;
     }
 
-    // Shared login handler (prayers lang to na maggana)
-    function handleLogin(event, roleType) {
-      clearError();
+    const user = USERS.find(
+      u => u.email === email && u.password === password
+    );
 
-      const email = emailInput.value.trim();
-      const password = passwordInput.value.trim();
-
-      if (email === "" || password === "") {
-        event.preventDefault();
-        showError("Fill in both email and password before signing in.");
-        return;
-      }
-
-      const foundUser = ALLOWED_USERS.find(
-        (user) => user.email === email && user.password === password
-      );
-
-      if (!foundUser) {
-        event.preventDefault();
-        showError("Invalid email or password.");
-        return;
-      }
-
-      if (roleType === "admin" && foundUser.role !== "admin") {
-        event.preventDefault();
-        showError("Access denied.");
-        return;
-      }
-
-      //Record who logged in(IMPORTANT)
-      recordAccess(foundUser);
-
-      //Redirect
-      if (foundUser.role === "admin") {
-        adminSignInButton.href = "../../pages/tables/basic-table.html";
-      } else {
-        signInButton.href = "../../pages/tables/Basic table user.html";
-      }
+    if (!user) {
+      showError("Invalid username or password.");
+      return;
     }
 
-    //User Sign In PAATAPOS NA
-    signInButton.addEventListener("click", (e) => handleLogin(e, "user"));
+    if (roleRequested === "admin" && user.role !== "admin") {
+      showError("Admin access only.");
+      return;
+    }
 
-    //Admin Sign In HELL YEAHHH
-    adminSignInButton.addEventListener("click", (e) => handleLogin(e, "admin"));
-  });
+    saveLogin(user);
+
+    // Redirects (UNCHANGED PATHS)
+    if (user.role === "admin") {
+      window.location.href = "../../pages/tables/basic-table.html";
+    } else {
+      window.location.href = "../../pages/tables/Basic table user.html";
+    }
+  }
+
+  userBtn.addEventListener("click", () => login("user"));
+  adminBtn.addEventListener("click", () => login("admin"));
+});
 </script>
 
-  </body>
+</body>
 </html>
